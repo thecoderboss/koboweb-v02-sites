@@ -6,6 +6,39 @@ export default {
   async fetch(request) {
     const url = new URL(request.url);
     const parts = url.pathname.replace(/^\/+|\/+$/g, "").split("/");
+        // 1-Tap Kobo .txt Fanfic Export: /export/<slug>.txt
+    if (parts[0] === "export" && parts[1]) {
+      const ficSlug = parts[1].replace(/\.txt$/i, "").toLowerCase().replace(/[^a-z0-9_-]/g, "");
+      const ficApi = `${SB_URL}/rest/v1/story_turns?room_code=eq.${encodeURIComponent(ficSlug)}&order=id.asc&limit=250`;
+      const ficRes = await fetch(ficApi, {
+        headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` }
+      });
+      if (!ficRes.ok) return new Response("Error exporting story.", { status: 502 });
+
+      const turns = await ficRes.json();
+      if (!turns || turns.length === 0) return new Response("Story not found.", { status: 404 });
+
+      let meta = { title: ficSlug, team: "Co-Op Team" };
+      const paras = [], seen = {}, authors = [];
+
+      for (const r of turns) {
+        if (r.turn_type === "meta") {
+          try { meta = JSON.parse(r.paragraph); } catch (e) {}
+        } else if (r.turn_type === "story") {
+          paras.push(r.paragraph);
+          if (!seen[r.author]) { seen[r.author] = 1; authors.push("@" + r.author); }
+        }
+      }
+
+      const txt = `${meta.title.toUpperCase()}\nWritten by Team: ${meta.team}\nContributors: ${authors.join(", ")}\n========================================\n\n${paras.join("\n\n")}`;
+
+      return new Response(txt, {
+        headers: {
+          "Content-Type": "text/plain; charset=utf-8",
+          "Content-Disposition": `attachment; filename="${ficSlug}.txt"`
+        }
+      });
+    }
     const slug = (parts[0] || "").toLowerCase().replace(/[^a-z0-9_-]/g, "");
     const pageName = parts[1] || "index.html";
 
