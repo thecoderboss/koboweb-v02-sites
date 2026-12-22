@@ -22,7 +22,7 @@ export default {
 
     const rows = await res.json();
     if (!rows || rows.length === 0) {
-      return new Response(`404 - User site '${slug}' not found on Koboweb.`, {
+      return new Response(`404 - User site '${slug}' not found on Koboweb - v02.`, {
         status: 404,
         headers: { "Content-Type": "text/plain; charset=utf-8" }
       });
@@ -59,7 +59,7 @@ export default {
 
     const sharedCss = files["style.css"] ? `<style>${files["style.css"]}</style>` : "";
     const topBar = `<div style="border-bottom:2px solid #000;padding:6px 10px;font-family:monospace;font-size:13px;background:#fff;color:#000;">`
-      + `<a href="${MAIN_SITE}/sites.html" style="color:#000;font-weight:bold;">&larr; Koboweb</a> | `
+      + `<a href="${MAIN_SITE}/sites.html" style="color:#000;font-weight:bold;">&lt; Koboweb - v02</a> | `
       + `<strong>${site.title || slug}</strong> by @${site.author || "ANON"} | `
       + `<a href="${MAIN_SITE}/maker.html?remix=${encodeURIComponent(slug)}" style="color:#000;font-weight:bold;">[Remix]</a>`
       + `</div>`;
