@@ -1,1 +1,1 @@
-A website that I have on Cloudflare pages to host community-made websites.
+A website that I have on Cloudflare Workers to host community-made websites.
