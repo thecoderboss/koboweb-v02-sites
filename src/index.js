@@ -1,4 +1,4 @@
-const SB_URL = "https://hzcnqfzyehoctkviyfwf.supabase.co";
+const SB_URL = "https" + ":" + "/" + "/" + "hzcnqfzyehoctkviyfwf.supabase.co";
 const SB_KEY = "sb_publishable_mEl59NFDbz1V7YS_kO_OTw_4PnkhrNT";
 const MAIN_SITE = "https://koboweb-v02.thecoderboss.workers.dev";
 
